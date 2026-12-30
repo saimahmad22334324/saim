@@ -18,10 +18,19 @@ final class GoogleCalendar
     public function __construct(?string $credentialsPath = null, ?string $calendarId = null)
     {
         $this->calendarId = (string) ($calendarId ?? GOOGLE_CALENDAR_ID);
-        $path = (string) ($credentialsPath ?? GOOGLE_SA_JSON);
+        $raw = trim((string) ($credentialsPath ?? GOOGLE_SA_JSON));
         $json = [];
-        if ($path !== '' && is_file($path)) {
-            $decoded = json_decode((string) file_get_contents($path), true);
+        if ($raw !== '') {
+            if (is_file($raw)) {
+                $decoded = json_decode((string) file_get_contents($raw), true);
+            } elseif (is_file(BASE_PATH . '/' . ltrim($raw, '/\\'))) {
+                $decoded = json_decode((string) file_get_contents(BASE_PATH . '/' . ltrim($raw, '/\\')), true);
+            } elseif ($raw[0] === '{') {
+                $decoded = json_decode($raw, true);
+            } else {
+                $b64 = base64_decode($raw, true);
+                $decoded = is_string($b64) ? json_decode($b64, true) : null;
+            }
             if (is_array($decoded)) {
                 $json = $decoded;
             }
@@ -217,12 +226,8 @@ final class GoogleCalendar
                         if ($role === 'owner') {
                             $owner = $value !== '' ? $value : 'owner';
                         }
-                        if ($value !== '' && defined('GOOGLE_SA_JSON') && GOOGLE_SA_JSON !== ''
-                            && is_file(GOOGLE_SA_JSON)) {
-                            $sa = json_decode((string) @file_get_contents(GOOGLE_SA_JSON), true);
-                            if (is_array($sa) && ($sa['client_email'] ?? '') === $value) {
-                                $mine = $role;
-                            }
+                        if ($value !== '' && ($this->sa['client_email'] ?? '') === $value) {
+                            $mine = $role;
                         }
                     }
                     $nicer = [

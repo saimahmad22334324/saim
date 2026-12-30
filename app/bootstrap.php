@@ -71,12 +71,14 @@ if (APP_DEBUG) {
 }
 
 if (PHP_SAPI !== 'cli' && session_status() !== PHP_SESSION_ACTIVE) {
+    $isHttps = (($_SERVER['HTTPS'] ?? '') === 'on')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure' => (($_SERVER['HTTPS'] ?? '') === 'on'),
+        'secure' => $isHttps,
     ]);
     session_start();
 }

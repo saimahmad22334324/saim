@@ -1,38 +1,47 @@
-# Permanent Cloud Hosting Setup
+# Permanent Cloud Hosting (Paste Secrets & Go)
 
-This project is ready for permanent Docker hosting on **Render** (free tier), **Railway**, or **Fly.io** — without uploading your `.env`, `runtime/`, or local logs.
+This project is ready for permanent Docker hosting — **no Secret File uploads required**, because `GOOGLE_SA_JSON` accepts a file path, raw JSON, **or** single-line base64 directly in the environment variable.
 
-## Option A: Deploy to Render (Free, Permanent HTTPS URL)
+## Step 1: Prepare your paste-ready secrets (local only)
 
-1. **Create a GitHub repository** (private is recommended) and push `the-helping-hands`:
-   ```powershell
-   cd "c:\Users\4star\Desktop\New folder (24)\the-helping-hands"
-   git init
-   git add .
-   git commit -m "Initial deploy"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/the-helping-hands.git
-   git push -u origin main
-   ```
-   *(Your `.env`, `storage/*.json`, `storage/*.jsonl`, and `runtime/` are already ignored by `.gitignore`.)*
+On your PC (outside the Git repo), run:
 
-2. **Connect to Render**:
-   - Go to https://dashboard.render.com → **New** → **Blueprint**
-   - Select your `the-helping-hands` GitHub repository (Render reads `render.yaml` automatically).
-   - Fill in the secret values when prompted (from your local `.env`):
-     - `GROQ_API_KEY` (optional — falls back to offline assistant if empty)
-     - `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `NOTIFY_EMAIL`, `CONTACT_EMAIL`
-     - `ADMIN_PASSWORD` (use a strong password for `/admin/appointments.php`)
-     - `GOOGLE_CALENDAR_ID` (if using Google Calendar)
-     - **Google Service Account JSON**: on Render, add it as a **Secret File** at `/var/www/html/storage/google-service-account.json` and set `GOOGLE_SA_JSON` to `storage/google-service-account.json`.
+```powershell
+powershell -ExecutionPolicy Bypass -File "..\_build\make-cloud-env.ps1"
+```
 
-3. **Redeploy anytime**:
-   Whenever you make changes here (e.g., photos or text), just tell me to push it — or run:
-   ```powershell
-   git add .
-   git commit -m "Update site"
-   git push
-   ```
-   Render automatically rebuilds and updates your live URL within ~1 minute.
+This creates `_build\cloud.env.txt` with all your configured keys — and automatically encodes `storage/google-service-account.json` into a single-line base64 `GOOGLE_SA_JSON` value. **Never commit or share `_build\cloud.env.txt`.**
 
-> **Note on Render's free tier:** The free web service spins down after 15 minutes of inactivity (takes ~30s to wake on the next visit), and local `storage/*.jsonl` files reset on redeploy. Google Calendar + SMTP keep all bookings permanently safe. If you need 24/7 instant wake + persistent local logs, upgrade to Render Starter or attach a persistent disk at `/var/www/html/storage`.
+---
+
+## Option A: Render **Web Service** (uses your GitHub repo)
+
+> Use **Web Service** (not Blueprint) and choose **Free (`$0/month`)**.
+
+1. Go to https://dashboard.render.com → **New +** → **Web Service**.
+2. Select **`saimahmad22334324/saim`**, Branch = **`main`**, Language = **`Docker`**, Instance Type = **`Free`**.
+3. Under **Environment Variables**, click **Add from .env** and paste the contents of `_build\cloud.env.txt`.
+4. Click **Create Web Service**. After ~1–2 minutes, your permanent `https://...onrender.com` URL is live!
+
+## Option B: Hugging Face Spaces (100% Free, No Card Ever)
+
+1. Go to https://huggingface.co → **Spaces** → **Create new Space**.
+2. Select **Docker** SDK + **CPU basic (Free)**.
+3. Add the contents of `_build\cloud.env.txt` under **Settings → Variables and secrets**.
+4. Give your Space URL to deploy (uses the same `Dockerfile` with `PORT=7860`).
+
+---
+
+## Updating the live site later
+
+Whenever you change photos or text here, just say **"put it"** (or run):
+
+```powershell
+git add .
+git commit -m "Update site"
+git push
+```
+
+Your cloud host automatically rebuilds and updates within ~1 minute.
+
+> **Free-tier note:** Render free services sleep after 15 min of inactivity (~30s wake on first visit), and local `storage/*.jsonl` files reset on redeploy. Google Calendar + SMTP keep every booking permanently safe.
