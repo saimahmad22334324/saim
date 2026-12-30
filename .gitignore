@@ -1,0 +1,7 @@
+.env
+storage/*.jsonl
+storage/*.json
+storage/ratelimit/*
+!storage/.gitkeep
+runtime/
+*.log

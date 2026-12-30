@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: the-helping-hands
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: APP_DEBUG
+        value: "false"
+      - key: SITE_NAME
+        value: "The Helping Hands"
+      - key: SITE_BASE
+        value: ""
+      - key: CHAT_MODE
+        value: "auto"
+      - key: CHAT_ENABLED
+        value: "true"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: "openai/gpt-oss-120b"
+      - key: GROQ_MODEL_FALLBACK
+        value: "openai/gpt-oss-20b"
+      - key: BOOKING_ENABLED
+        value: "true"
+      - key: BOOKING_MODE
+        value: "auto"
+      - key: BOOKING_TIMEZONE
+        value: "Asia/Karachi"
+      - key: BOOKING_SLOT_MINUTES
+        value: "30"
+      - key: BOOKING_OPEN
+        value: "09:00"
+      - key: BOOKING_CLOSE
+        value: "18:00"
+      - key: BOOKING_DAYS
+        value: "mon,tue,wed,thu,fri,sat"
+      - key: BOOKING_LEAD_HOURS
+        value: "3"
+      - key: BOOKING_HORIZON_DAYS
+        value: "14"
+      - key: BOOKING_LOCATION
+        value: "The Helping Hands, Dastagir Block-9, Federal B Area, Karachi"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "ssl"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: "The Helping Hands"
+      - key: NOTIFY_EMAIL
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GOOGLE_CALENDAR_ID
+        sync: false
+      - key: GOOGLE_SA_JSON
+        sync: false

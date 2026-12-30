@@ -1,0 +1,14 @@
+.env
+.git
+.gitignore
+runtime/
+storage/*.jsonl
+storage/*.json
+storage/ratelimit/*
+!storage/.gitkeep
+*.log
+*.bat
+README.md
+CALENDAR-SETUP.md
+FIXES-APPLIED.md
+DEPLOY.md

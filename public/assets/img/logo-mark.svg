@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1060" height="700" viewBox="240 80 1060 700" role="img"
+     aria-label="The Helping Hands emblem: three people held by two hands">
+  <defs>
+    <g id="hh-hand">
+      <path d="M262 374 C290 366 318 392 334 414 C362 424 384 452 392 476 L398 468 C420 500 470 525 520 548 C600 585 700 630 745 737 L570 737 C540 712 480 692 415 670 C335 643 292 592 280 520 C270 465 262 410 262 374 Z"
+            fill="#0a2896" stroke="#fff" stroke-width="7" paint-order="stroke fill" stroke-linejoin="round"/>
+      <path d="M334 414 C352 455 372 490 394 520" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M392 478 C410 540 490 575 525 628" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <path id="hh-person" d="M500 470 C505 395 550 343 612 343 C650 343 685 355 700 375 L690 590 C670 590 640 580 610 565 C600 555 580 560 570 556 C550 520 545 470 545 425 C530 440 515 460 508 470 Z"/>
+  </defs>
+
+  <!-- green arc -->
+  <path d="M505 522 C420 400 430 230 600 160 C760 100 960 120 1050 240 C1130 340 1100 440 1028 523 C1085 420 1090 340 1020 260 C940 170 780 140 620 185 C480 240 440 400 505 522 Z" fill="#0f9b1a"/>
+
+  <!-- left (teal) and right (lime) figures -->
+  <circle cx="607" cy="285" r="57" fill="#04b0b6"/>
+  <use href="#hh-person" xlink:href="#hh-person" fill="#04b0b6"/>
+  <g transform="translate(1536 0) scale(-1 1)">
+    <circle cx="607" cy="285" r="57" fill="#4cb914"/>
+    <use href="#hh-person" xlink:href="#hh-person" fill="#4cb914"/>
+  </g>
+
+  <!-- centre (royal blue) figure -->
+  <circle cx="769" cy="272" r="72" fill="#1479e8" stroke="#fff" stroke-width="7"/>
+  <path d="M650 482 C648 392 700 342 769 342 C838 342 888 392 886 482 L876 492 C884 560 830 640 780 670 L769 555 L757 670 C706 640 656 560 650 482 Z"
+        fill="#1479e8" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke fill"/>
+  <path d="M692 432 C672 445 664 470 662 486 M846 432 C866 445 874 470 876 486" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- hands -->
+  <use href="#hh-hand" xlink:href="#hh-hand"/>
+  <use href="#hh-hand" xlink:href="#hh-hand" transform="translate(1536 0) scale(-1 1)"/>
+</svg>
