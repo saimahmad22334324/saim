@@ -12,6 +12,9 @@ function asset(string $path): string
 {
     $path = ltrim($path, '/');
     $file = BASE_PATH . '/public/assets/' . $path;
+    if (!is_file($file)) {
+        $file = BASE_PATH . '/assets/' . $path;
+    }
     $stamp = is_file($file) ? (string) filemtime($file) : (string) APP_VERSION;
     return rtrim(SITE_BASE, '/') . '/assets/' . $path . '?v=' . $stamp;
 }
